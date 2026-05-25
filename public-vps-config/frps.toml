@@ -1,0 +1,33 @@
+# ============================================================
+# FRP Server Configuration — PUBLIC VPS (172.232.228.53)
+# File ini harus diletakkan di /opt/frp/frps.toml (atau sesuaikan)
+# ============================================================
+
+bindPort = 7000
+
+# Panel dashboard (opsional, untuk monitoring)
+# webServer.addr = "127.0.0.1"
+# webServer.port = 7500
+# webServer.user = "admin"
+# webServer.password = "GANTI_PASSWORD"
+
+# Autentikasi — SAMAKAN dengan semua frpc.toml di client
+auth.method = "token"
+auth.token  = "GANTI_DENGAN_TOKEN_RAHASIA"
+
+# Allow ports yang digunakan oleh proxy
+allowPorts = [
+  { start = 1525, end = 1525 },   # SMTP (optional)
+  { start = 1587, end = 1587 },   # SMTP submission (daddysgsshop - jika pakai port terpisah)
+  { start = 1935, end = 1935 },   # RTMP / MediaMTX
+  { start = 6022, end = 6022 },   # SSH speedtest server
+  { start = 6088, end = 6088 },   # Speedtest app
+  { start = 8090, end = 8090 },   # Webmail Galaxidata
+  { start = 13587, end = 13587 }, # SMTP Submission Daddysgsshop
+  { start = 13993, end = 13993 }, # IMAP SSL Daddysgsshop
+  { start = 15580, end = 15580 }, # Marketplace nginx
+  { start = 18080, end = 18080 }, # Galaxidata web
+  { start = 18085, end = 18085 }, # Galaxy-data-web
+  { start = 18190, end = 18190 }, # Webmail Daddysgsshop
+  { start = 8800, end = 8899 },   # Range cadangan
+]

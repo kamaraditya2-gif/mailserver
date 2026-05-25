@@ -1,0 +1,25 @@
+# ============================================================
+# PATCH untuk /opt/frp/frpc.toml
+# ============================================================
+# Lakukan perubahan berikut di /opt/frp/frpc.toml:
+#
+# 1. HAPUS salah satu block duplicate berikut (ada 2x di file existing):
+#    [[proxies]]
+#    name = "galaxi-web-http"
+#    type = "tcp"
+#    localIP = "127.0.0.1"
+#    localPort = 8080
+#    remotePort = 18080
+#
+# 2. Untuk webmail daddysgsshop, TIDAK PERLU tambah proxy baru
+#    karena bisa share port 8090 (Roundcube handle multi-domain login).
+#    Nginx di VPS public cukup tambah server_name mail.daddysgsshop.dpdns.org.
+#
+# 3. (Opsional) Tambahkan auth token jika belum ada:
+#    auth.method = "token"
+#    auth.token  = "GANTI_DENGAN_TOKEN_RAHASIA"
+#
+# Setelah edit, restart frpc:
+#    sudo systemctl restart frpc
+#    atau
+#    sudo pkill frpc && sudo /opt/frp/frpc -c /opt/frp/frpc.toml &

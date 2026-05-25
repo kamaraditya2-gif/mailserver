@@ -1,0 +1,56 @@
+# ============================================================
+# MAIL SERVER STACK — DSCMAIL
+# Terpisah total dari galaxidata.com
+# ============================================================
+
+services:
+  daddys-mailserver:
+    image: ghcr.io/docker-mailserver/docker-mailserver:latest
+    container_name: daddys-mailserver
+    hostname: mail
+    domainname: dscmail.marketplace.daddys-sporthub.com
+    env_file: mailserver.env
+    ports:
+      - "127.0.0.1:3025:25"     # SMTP (receive)
+      - "127.0.0.1:3587:587"   # SMTP Submission (TLS)
+      - "127.0.0.1:3993:993"   # IMAP (SSL)
+    volumes:
+      - daddys-mail-data:/var/mail
+      - daddys-mail-state:/var/mail-state
+      - daddys-mail-logs:/var/log/mail
+      - ./config:/tmp/docker-mailserver
+      - /etc/localtime:/etc/localtime:ro
+    cap_add:
+      - NET_ADMIN
+      - SYS_PTRACE
+    restart: always
+    healthcheck:
+      test: ["CMD", "sh", "-c", "printf 'QUIT\\r\\n' | nc -w 2 127.0.0.1 25 | grep -q 220"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  daddys-roundcube:
+    image: roundcube/roundcubemail:latest
+    container_name: daddys-roundcube
+    environment:
+      - ROUNDCUBEMAIL_DEFAULT_HOST=ssl://daddys-mailserver
+      - ROUNDCUBEMAIL_DEFAULT_PORT=993
+      - ROUNDCUBEMAIL_SMTP_SERVER=tls://daddys-mailserver
+      - ROUNDCUBEMAIL_SMTP_PORT=587
+      - ROUNDCUBEMAIL_USERNAME_DOMAIN=dscmail.marketplace.daddys-sporthub.com
+      - ROUNDCUBEMAIL_PLUGINS=archive,zipdownload
+      - ROUNDCUBEMAIL_UPLOAD_MAX_FILESIZE=25M
+      - ROUNDCUBEMAIL_SKIN=elastic
+    ports:
+      - "127.0.0.1:8190:80"
+    volumes:
+      - ./roundcube-config/config.inc.php:/var/www/html/config/config.inc.php:ro
+    depends_on:
+      - daddys-mailserver
+    restart: always
+
+volumes:
+  daddys-mail-data:
+  daddys-mail-state:
+  daddys-mail-logs:

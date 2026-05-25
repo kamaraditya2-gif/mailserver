@@ -1,0 +1,3 @@
+mail._domainkey	IN	TXT	( "v=DKIM1; h=sha256; k=rsa; "
+	  "p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5plBXeQPVzfhkm7FUEUWBG9FtOJKK68tDWvxx7sFP7zbkvy+jAGSG2tmjosafWdd72b1WEWUF7H+RIM29QwbqjP7CC1m7XhORp07U0yPF1alnihw1IUVZ9F7h+L5q/UmVo6YqtQkIw67RaO6WtN7IXovL9JVDk08SletHX7wS+Se93E5nfgld3ItgVHaHqHMeXf5wuulffyj90"
+	  "367vXGYj6aioMoyCu/RDZoT/B5cba+BCR7Sb6FD+TkgGWfaK2VKTj3EGlX1CXA31Ek1pUtj8zRkB4TYLRgAG8p6gAxLN9e1c5U3kyZQT/12hn4FA6Uk+7fD/UDCuwjlZqhI5qLGQIDAQAB" )  ; ----- DKIM key mail for dscmail.marketplace.daddys-sporthub.com

@@ -1,0 +1,3 @@
+mail._domainkey	IN	TXT	( "v=DKIM1; h=sha256; k=rsa; "
+	  "p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvc9TvEob000+4J3gldVQUEOJVrDFDUNHPklCXGq9vvNc/+5Shxzp2I+Yzth4Z8OPFo66VFEULueezD3mw452XJkG5tpbkGmRr6drfcbMo2muyFpqzY+kZcdPowGgxp5R/uHG8W/6FdVHfg7Elxdp/W6XCl+k0UjVUJwGyNI00HVsz/e7ruUuizeqVE0Qt9kl2XDQ1DFLq7UYAk"
+	  "aHr1P5sb+y29nkbSG4ClTRkul/VdFiyY1xIpf5wPHO/GQ1nY1/i93HvedqjRmB1exc7u7sxWno/G24pzHN/He+jynxzgO/nNSb/j8j07/NdU3q8CkYkNme6Vm4/zYECv/TJPfAOwIDAQAB" )  ; ----- DKIM key mail for daddysgsshop.dpdns.org

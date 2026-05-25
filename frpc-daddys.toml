@@ -1,0 +1,43 @@
+# ============================================================
+# FRP Client Configuration — DADDYSGSSHOP ONLY (instance kedua)
+# Jalankan: /opt/frp/frpc -c /home/webapp/projects/mailserver/frpc-daddys.toml
+# ============================================================
+
+serverAddr = "172.232.228.53"
+serverPort = 7000
+
+# Samakan dengan frps.toml di public VPS
+auth.method = "token"
+auth.token  = "2a0055e8cc284751dd342643ee8c1d1627d6a6d0850513c0569d608a512c7b71"
+
+# Webmail Daddysgsshop (terpisah dari galaxidata 8090)
+[[proxies]]
+name       = "daddys-webmail"
+type       = "tcp"
+localIP    = "127.0.0.1"
+localPort  = 8190
+remotePort = 18190
+
+# SMTP Submission Daddysgsshop (terpisah)
+[[proxies]]
+name       = "daddys-smtp-submission"
+type       = "tcp"
+localIP    = "127.0.0.1"
+localPort  = 3587
+remotePort = 13587
+
+# SMTP Inbound Daddysgsshop (port 25 untuk terima email dari internet)
+[[proxies]]
+name       = "daddys-smtp-inbound"
+type       = "tcp"
+localIP    = "127.0.0.1"
+localPort  = 3025
+remotePort = 25
+
+# IMAP SSL Daddysgsshop (terpisah)
+[[proxies]]
+name       = "daddys-imap-ssl"
+type       = "tcp"
+localIP    = "127.0.0.1"
+localPort  = 3993
+remotePort = 13993

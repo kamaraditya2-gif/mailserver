@@ -1,0 +1,2 @@
+mail._domainkey.daddysgsshop.dpdns.org daddysgsshop.dpdns.org:mail:/etc/opendkim/keys/daddysgsshop.dpdns.org/mail.private
+mail._domainkey.dscmail.marketplace.daddys-sporthub.com dscmail.marketplace.daddys-sporthub.com:mail:/etc/opendkim/keys/dscmail.marketplace.daddys-sporthub.com/mail.private

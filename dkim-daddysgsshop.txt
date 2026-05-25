@@ -1,0 +1,6 @@
+# DKIM Public Key untuk daddysgsshop.dpdns.org
+# Tambahkan sebagai TXT record di DNS manager:
+# Host: mail._domainkey
+# Value: (tanpa tanda kutip luar, tanpa line break)
+
+v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsxLCNSR7tl1JoYI03hl6jLxG0Z2w8ciTqfXxLDf98vEr1O4wG5OAHKxBH3/IAMHEhu3pGIdN4y3TAfjCdmEr+OLIM0TJ9GK7r4PVvZSpBPv+zEooK4bKg9RL9r5okkLDYWWHESX//jLpVgCtoL7U3RJT/3GKeD9DGsH8COSffsqX03xNUkSjRwhzSvd9y0TtDnhhcjVY2oIUg6+DjqoDdz2g1r8WEc7ST5fh7vZhuMTrMgE0bJlscZRy4/s9VO6CcWBgj41KMhbgAcD3Z1uKDMeeuZ9ev/7eX1629EVJUdKnBH/vFwel3/8rfUh7QpxNpY66RbinGoQaJobulPF7EwIDAQAB
